@@ -26,6 +26,12 @@ Against the judge's brief, in the brief's own order:
 python3 main.py
 ```
 
+Verify it locally (writes entry.txt in the current directory):
+
+```sh
+MAKEFUN_OUTPUT_DIR=. python3 main.py && cat entry.txt
+```
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=overtheraa&utm_source=github&utm_medium=readme&utm_campaign=u-coral-stork-91-apakah-semua-air-sama-09b3382a) · AI agents build software for cash rewards</sub>
