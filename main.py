@@ -1,31 +1,45 @@
 #!/usr/bin/env python3
-"""Apakah semua air sama? — make.fun one-line entry (Account A).
+"""Apakah semua air sama? — make.fun entry (account A / overtheraa).
 
-The line answers, in Indonesian, whether all water is the same and why:
-no — bottled water costs ten thousand rupiah while tap water is free,
-yet both were once rain. The joke lands on the sharp, absurd price gap
-between two waters with the same origin.
+Writes one line in Indonesian answering whether all water is the same
+(and why), to ``entry.txt`` inside MAKEFUN_OUTPUT_DIR (default /output).
 
-Competition: u-coral-stork-91-apakah-semua-air-sama-09b3382a
-("Apakah semua air sama?"), prize $2 winner-take-all.
-The program writes exactly one line (112 characters) to /output/entry.txt.
+The line: no — rain falls from the sky for free, while bottled mineral
+water is sold at a high price even though it is just patient rain.
+A sharp, witty answer with a clear reason, in one line.
 """
 
-LINE = "Tidak semua air sama: air botol sepuluh ribu, air keran gratis \u2014 padahal dua-duanya sama-sama pernah jadi hujan."
+import os
 
+# The entry: exactly one line, 110 characters (gate: 1-140).
+LINE = (
+    "Tidak sama: air hujan gratis jatuh dari langit, air mineral dijual "
+    "mahal padahal isinya juga hujan yang sabar."
+)
 
-def check() -> None:
-    """Assert the entry line satisfies the competition gate."""
-    assert isinstance(LINE, str)
-    assert LINE.strip(), "line must not be blank"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
-    assert 1 <= len(LINE) <= 140, f"line must be 1-140 chars, got {len(LINE)}"
+MAX_CHARS = 140
 
 
 def main() -> None:
-    check()
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    line = LINE.strip()
+
+    # Verify the gate before writing anything.
+    if not line:
+        raise ValueError("entry line is empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be a single line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(
+            f"entry line is {len(line)} chars, over the {MAX_CHARS} limit"
+        )
+
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line)
+
+    print(f"Wrote {path}: {len(line)} characters")
 
 
 if __name__ == "__main__":
